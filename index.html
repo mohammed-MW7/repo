@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Birthday Surprise</title>
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&family=Caveat:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* CSS STYLES - DO NOT CHANGE UNLESS EDITING DESIGN */
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+        body { background-color: #000; font-family: 'Inter', sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; overflow: hidden; }
+        #phone-container { width: 100%; max-width: 414px; height: 100%; background-color: #FDF0F3; position: relative; overflow: hidden; display: flex; flex-direction: column; }
+        #screen-cake { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; background-color: #FDF0F3; transition: opacity 0.8s ease; }
+        .header-pill { position: absolute; top: 20px; background: #333; color: white; padding: 8px 16px; border-radius: 20px; font-size: 12px; z-index: 100; }
+        .close-btn { position: absolute; top: 20px; right: 20px; background: #333; color: white; padding: 8px 12px; border-radius: 12px; font-size: 12px; z-index: 100; }
+        .cake-title { font-family: 'Comic Neue', cursive; font-size: 32px; color: #333; margin-bottom: 10px; font-weight: 900; }
+        .cake-subtitle { color: #666; font-size: 16px; margin-bottom: 40px; text-align: center; line-height: 1.4; }
+        .cake-visual { position: relative; width: 260px; height: 200px; margin-bottom: 50px; cursor: pointer; }
+        .cake-base { position: absolute; bottom: 0; width: 100%; height: 100px; background: #8D5524; border-radius: 15px 15px 0 0; }
+        .cake-icing { position: absolute; bottom: 80px; width: 104%; left: -2%; height: 40px; background: #E89BB6; border-radius: 20px; z-index: 2; }
+        .candle { position: absolute; bottom: 100px; width: 14px; height: 60px; z-index: 1; border-radius: 2px; background: repeating-linear-gradient(45deg, #00AEEF, #00AEEF 5px, #FFFFFF 5px, #FFFFFF 10px); }
+        .c1 { left: 60px; height: 60px; } .c2 { left: 125px; height: 70px; bottom: 105px; } .c3 { right: 60px; height: 60px; }
+        .flame { position: absolute; top: -22px; left: -1px; width: 16px; height: 24px; background: orange; border-radius: 50% 50% 20% 20%; box-shadow: 0 0 12px #FFD700; animation: flicker 0.1s infinite alternate; transition: opacity 0.5s ease; }
+        @keyframes flicker { 0% { transform: scale(1); } 100% { transform: scale(1.1); } }
+        .mic-button { background: #333; color: white; border: none; padding: 15px 40px; border-radius: 30px; font-weight: bold; cursor: pointer; margin-bottom: 10px; }
+        #screen-cards { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: #FDF0F3; display: none; }
+        .card-container { position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+        .card { position: absolute; width: 85%; height: 72%; background: #FFF; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); padding: 25px; display: flex; flex-direction: column; align-items: center; text-align: center; transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.4s; cursor: pointer; border: 1px solid #FFC1CC; }
+        .text-hand { font-family: 'Caveat', cursive; font-size: 26px; color: #333; margin-top: 15px; line-height: 1.2; }
+        .text-bold { font-family: 'Comic Neue', sans-serif; font-weight: 900; font-size: 38px; color: #D63384; line-height: 1; margin-bottom: 10px; }
+        .card {
+    position: absolute;
+    width: 85%;
+    height: 72%;
+    background: #FFF;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+.card.hidden {
+    transform: translateX(100%);
+    opacity: 0;
+    pointer-events: none;
+}
+        .confetti { position: absolute; width: 10px; height: 10px; animation: fall linear forwards; z-index: 100; pointer-events: none; }
+        @keyframes fall { to { transform: translateY(110vh) rotate(720deg); } }
+    </style>
+</head>
+<body>
+
+<div id="phone-container">
+
+    <div id="screen-cake">
+        <div class="header-pill">Card from your frenss</div>
+        <div class="close-btn">close</div>
+        
+        <div class="cake-title">CAKE POP</div>
+        <p class="cake-subtitle">Blow Out The Candles On Your<br>Cake</p>
+
+        <div class="cake-visual" onclick="blowOutCandles()">
+            <div class="cake-base"></div>
+            <div class="cake-icing"></div>
+            <div class="candle c1"><div class="flame"></div></div>
+            <div class="candle c2"><div class="flame"></div></div>
+            <div class="candle c3"><div class="flame"></div></div>
+        </div>
+
+        <button class="mic-button" onclick="initMic()">Allow Access to Mic</button>
+        <p style="font-size: 12px; color: #aaa; cursor: pointer;" onclick="blowOutCandles()">(tap cake if mic fails)</p>
+    </div>
+
+
+    <div id="screen-cards">
+        <div class="header-pill">Card from MW7</div>
+        
+        <div class="card-container">
+
+
+            <div class="card" id="card1">
+    <canvas id="fireworks-canvas" style="position:absolute; top:0; left:0; width:100%; height:100%; pointer-events:none;"></canvas>
+    
+    <div class="text-bold">best سيئة turninng 18</div>
+    <img src="https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3anJtdGpraGs1dXl0dHp6NHUyY2dhYTUzZWhmb2VwM3gwNzJwbDI3OSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/Lkw7QvEHjNeiHN2poQ/giphy.gif" style="width:180px; height:180px; object-fit:contain; margin: 10px 0;">
+    <div class="text-bold" style="font-size: 24px; color: #333;">😍 29 \ 2 \ 2008 😍</div>
+    <p style="font-size: 12px; color: #aaa; margin-top: auto;"> (swipe left = next | swipe right = redo)</p>
+</div>
+             <div class="card" id="card2" >
+                <img src="image/image1.jpg" style="width:100%; height:60%; border-radius:20px; object-fit:cover; margin-bottom:20px;">
+                <div class="text-hand">
+                    " happy birthday ya saieaa "
+                </div>
+            </div>
+
+            <div class="card" id="card3" >
+                <div class="text-bold" style="color: #FFC107;">HAPPY BIRTHDAY</div>
+                <div class="text-hand" style="font-size: 22px;">
+                    "Forever grateful that the universe brought us together. You're the best thing that happend to me  ❤️"  
+                    
+                    
+                </div>
+                <div class="text-hand" style="font-size: 30px;">
+                    "and u still and always be my best special person even if I'm no longer  your special person🥹💖"                    
+                    <br><br><b>- MW7</b>
+                </div>
+                
+            </div> 
+
+
+             
+        <div class="card" id="card4">
+    <div class="text-bold" style="font-size:26px;">Memories ☝🏿☝🏿</div>
+
+    <div style="display:flex; flex-direction:column; gap:8px; margin:15px 0; width:100%;">
+        <!-- Top row: two images side by side -->
+        <div style="display:flex; gap:8px; width:100%;">
+            <img src="image/pic2.jpg" style="width:45%; border-radius:16px; object-fit:cover; height:160px;">
+            <img src="image/pic3.jpg" style="width:45%; border-radius:16px; object-fit:cover; height:160px;">
+        </div>
+        <!-- Bottom image: bigger, full width -->
+        <div>
+            <img src="image/pic1.jpg" style="width:90%; border-radius:5px; object-fit:cover; height:150px;">
+        </div>
+    </div>
+
+    <div class="text-hand">
+        The best memories are always with you ❤️‍🩹
+    </div>
+
+    <p style="font-size:8px; color:#aaa; margin-top:auto;">
+        
+    </p>
+</div>
+            
+           
+            
+
+        </div>
+    </div>
+
+</div>
+
+<script>
+    /* JAVASCRIPT LOGIC - DO NOT CHANGE UNLESS FIXING MIC/ANIMATION */
+    let isListening = false;
+    let audioContext, analyser, microphone;
+
+    async function initMic() {
+        try {
+            const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            analyser = audioContext.createAnalyser();
+            microphone = audioContext.createMediaStreamSource(stream);
+            microphone.connect(analyser);
+            analyser.fftSize = 256;
+            isListening = true;
+            document.querySelector('.mic-button').textContent = "Listening... Blow!";
+            detectBlow();
+        } catch (err) { alert("Mic blocked. Tap the cake instead!"); }
+    }
+
+    function detectBlow() {
+        if (!isListening) return;
+        const data = new Uint8Array(analyser.frequencyBinCount);
+        analyser.getByteFrequencyData(data);
+        let average = data.reduce((a, b) => a + b, 0) / data.length;
+        if (average > 50) blowOutCandles();
+        else requestAnimationFrame(detectBlow);
+    }
+
+    function blowOutCandles() {
+        isListening = false;
+        document.querySelectorAll('.flame').forEach(f => f.style.opacity = '0');
+        setTimeout(() => {
+            document.getElementById('screen-cake').style.display = 'none';
+            document.getElementById('screen-cards').style.display = 'block';
+            fireConfetti(50);
+        }, 1000);
+    }
+
+    function swipeCard(card) {
+        card.classList.add('swipe-left');
+        fireConfetti(15);
+        setTimeout(() => { card.style.display = 'none'; }, 600);
+    }
+     
+     // ===== FIREWORKS FOR CARD 1 =====
+let fwCanvas, fwCtx, particles = [], fwAnimationId;
+
+function initFireworks() {
+    fwCanvas = document.getElementById('fireworks-canvas');
+    fwCanvas.width = fwCanvas.offsetWidth;
+    fwCanvas.height = fwCanvas.offsetHeight;
+    fwCtx = fwCanvas.getContext('2d');
+    animateFireworks();
+}
+
+function animateFireworks() {
+    fwCtx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
+
+    // Add new particles randomly
+    if (Math.random() < 0.05) {
+        const x = Math.random() * fwCanvas.width;
+        const y = Math.random() * fwCanvas.height / 2;
+        const colors = ['#FFC107','#FF69B4','#00BFFF','#32CD32','#FF4500'];
+        for (let i = 0; i < 30; i++) {
+            particles.push({
+                x: x,
+                y: y,
+                vx: (Math.random() - 0.5) * 5,
+                vy: (Math.random() - 0.5) * 5,
+                alpha: 1,
+                color: colors[Math.floor(Math.random() * colors.length)]
+            });
+        }
+    }
+
+    // Draw and update particles
+    for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        fwCtx.fillStyle = p.color;
+        fwCtx.globalAlpha = p.alpha;
+        fwCtx.beginPath();
+        fwCtx.arc(p.x, p.y, 3, 0, 2 * Math.PI);
+        fwCtx.fill();
+
+        p.x += p.vx;
+        p.y += p.vy;
+        p.alpha -= 0.02;
+
+        if (p.alpha <= 0) particles.splice(i, 1);
+    }
+
+    fwCtx.globalAlpha = 1;
+    fwAnimationId = requestAnimationFrame(animateFireworks);
+}
+
+function stopFireworks() {
+    cancelAnimationFrame(fwAnimationId);
+    if (fwCtx) fwCtx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
+}
+function goNext() {
+    if (currentCard === 0) stopFireworks();  // stop fireworks if leaving card1
+    if (currentCard < cards.length - 1) {
+        currentCard++;
+        updateCards();
+    }
+}
+
+function goPrev() {
+    if (currentCard === 0) stopFireworks();  // stop fireworks if leaving card1
+    if (currentCard > 0) {
+        currentCard--;
+        updateCards();
+    }
+}
+
+    // ===== CARD NAVIGATION SYSTEM =====
+
+let cards = document.querySelectorAll(".card");
+let currentCard = 0;
+
+updateCards();
+
+function updateCards() {
+    cards.forEach((card, index) => {
+        if (index === currentCard) {
+            card.classList.remove("hidden");
+        } else {
+            card.classList.add("hidden");
+        }
+    });
+}
+
+cards.forEach(card => {
+
+    let startX = 0;
+    let endX = 0;
+
+    card.addEventListener("touchstart", e => {
+        startX = e.touches[0].clientX;
+    });
+
+    card.addEventListener("touchend", e => {
+        endX = e.changedTouches[0].clientX;
+
+        // Swipe Left → Next
+        if (startX - endX > 50) {
+            goNext();
+        }
+
+        // Swipe Right → Previous
+        if (endX - startX > 50) {
+            goPrev();
+        }
+    });
+
+});
+
+function goNext() {
+    if (currentCard < cards.length - 1) {
+        currentCard++;
+        updateCards();
+    }
+}
+
+function goPrev() {
+    if (currentCard > 0) {
+        currentCard--;
+        updateCards();
+    }
+}
+
+
+    function fireConfetti(num) {
+        const container = document.getElementById('screen-cards');
+        const colors = ['#FFC107', '#FF69B4', '#00BFFF', '#32CD32', '#FF4500'];
+        for (let i = 0; i < num; i++) {
+            const c = document.createElement('div');
+            c.className = 'confetti';
+            c.style.left = Math.random() * 100 + '%';
+            c.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            c.style.animationDuration = (Math.random() * 2 + 2) + 's';
+            container.appendChild(c);
+            setTimeout(() => c.remove(), 4000);
+        }
+    }
+</script>
+</body>
+</html>
